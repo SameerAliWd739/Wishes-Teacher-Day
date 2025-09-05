@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Teacher's Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ffd166;
+      --soft:#a8d0e6;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;margin:0;
+      font-family:Poppins,system-ui,Arial;
+      background:linear-gradient(180deg,var(--bg) 0%, #06101a 100%);
+      display:flex;align-items:center;justify-content:center;color:#fff
+    }
+.spl-btn {
+  position: relative;
+  background: linear-gradient(135deg, #614E96, #7a63b5, #614E96);
+  background-size: 200% 200%;
+  color: #fff;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(97, 78, 150, 0.5);
+  transition: all 0.3s ease-in-out;
+  animation: gradientMove 6s ease infinite;
+  overflow: hidden;
+}
+
+.spl-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(97, 78, 150, 0.7);
+}
+
+.spl-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Gradient shift */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Shine effect */
+.spl-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75px;
+  width: 50px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: skewX(-25deg);
+  animation: shine 2.5s infinite;
+}
+
+@keyframes shine {
+  0% { left: -75px; }
+  100% { left: 120%; }
+}
+
+    /* -------- CARD SECTION -------- */
+    .stage{width:100%;max-width:920px;padding:32px;display:flex;align-items:center;justify-content:center}
+    .card{
+      width:680px;max-width:95vw;border-radius:20px;padding:36px;
+      background:linear-gradient(180deg,var(--card), #071019);
+      box-shadow:0 20px 50px rgba(2,6,23,0.8);
+      transform-origin:center;opacity:0;transform:translateY(18px) scale(0.92);
+      position:relative;overflow:hidden;text-align:left
+    }
+    .card.pop-in{animation:popIn 700ms cubic-bezier(.2,.9,.2,1) forwards}
+    @keyframes popIn{0%{opacity:0;transform:translateY(20px) scale(0.88)}60%{opacity:1;transform:translateY(-6px) scale(1.03)}100%{opacity:1;transform:translateY(0) scale(1)}}
+    .header{display:flex;align-items:center;gap:18px}
+    .logo{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#ff9b71);display:flex;align-items:center;justify-content:center;font-family:Pacifico;font-size:28px;color:#082}
+    h1{margin:0;  font-size:28px;color:var(--accent);font-weight:800}
+    .lead{margin:6px 0 0;font-size:14px;opacity:0.85}
+    .greeting{font-family:Pacifico;
+          background-color: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px); font-size:44px;margin:0; border-radius: 10px; padding: 20px 10px; border: 10px solid #9089A3; color:#fff}
+    .emoji{display:inline-block;font-size:34px;margin-left:6px;animation:bounce 1200ms infinite}
+    @keyframes bounce{0%{transform:translateY(0)}30%{transform:translateY(-10px)}50%{transform:translateY(0)}70%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .footer{display:flex;align-items:center;gap:12px;margin-top:18px}
+    .btn{background:linear-gradient(90deg,var(--accent),#ffb07a);padding:8px 14px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+
+    /* -------- CAMERA SECTION -------- */
+    #cameraSection{display:none;flex-direction:column;align-items:center;gap:20px;text-align:center}
+    video, canvas { max-width: 100%; display: none; }
+    #photo { max-width: 600px; margin-top: 15px; border: 3px solid #444; border-radius: 10px; }
+    button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; }
+    .confetti { position: fixed; width: 10px; height: 10px; top: -10px; animation: fall 3s linear forwards; z-index: 999; }
+    @keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+  
+  <!-- FIRST: Digital Card -->
+  <div class="stage" id="cardSection">
+    <div class="card" id="card">
+      <div class="header">
+        <div class="logo">👩‍🏫</div>
+        <div>
+          <h1>Happy Teacher's Day <br>Sakir Sir Ji.</h1>
+          <p class="lead">A small note to say thank you for inspiring us.</p>
+        </div>
+      </div>
+      <div style="margin-top:20px">
+        <div class="greeting">Happy Teacher's Day <span class="emoji">🎓</span></div>
+        <p>You make learning an adventure — thank you for everything!</p>
+      </div>
+      <div class="footer">
+        <button class="btn" id="sendBtn">Click Photo With Me ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECOND: Camera + Wish -->
+  <div id="cameraSection">
+    <h2>📸 "A teacher, a mentor, a hero , Click One Photo With Me🥰"</h2>
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas"></canvas>
+    <img id="photo" alt="Your photo will appear here">
+    <div>
+      <button id="openCamera" class="spl-btn">Open Camera</button>
+      <button id="takePhoto" disabled class="spl-btn">Take Photo</button>
+      <a id="downloadPhoto" style="display:none;" download="teachers_day_photo.png">
+        <button class="spl-btn">Save to Gallery</button>
+      </a>
+    </div>
+    <audio id="clapSound" src="https://www.fesliyanstudios.com/play-mp3/387" preload="auto"></audio>
+  </div>
+
+  <script>
+    const card = document.getElementById('card');
+    const cardSection = document.getElementById('cardSection');
+    const cameraSection = document.getElementById('cameraSection');
+    const sendBtn = document.getElementById('sendBtn');
+
+    // Pop in card
+    window.addEventListener('load', ()=> setTimeout(()=>card.classList.add('pop-in'),120));
+
+    // Switch to Camera on button click
+    sendBtn.addEventListener('click', ()=>{
+      cardSection.style.display = "none";
+      cameraSection.style.display = "flex";
+    });
+
+    // CAMERA SCRIPT
+    const openCameraBtn = document.getElementById("openCamera");
+    const takePhotoBtn = document.getElementById("takePhoto");
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const photo = document.getElementById("photo");
+    const downloadPhoto = document.getElementById("downloadPhoto");
+    const clapSound = document.getElementById("clapSound");
+    let stream;
+
+    openCameraBtn.addEventListener("click", async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.style.display = "block";
+        video.srcObject = stream;
+        takePhotoBtn.disabled = false;
+      } catch (err) {
+        alert("Camera access denied or not available.");
+      }
+    });
+
+    takePhotoBtn.addEventListener("click", () => {
+      const context = canvas.getContext("2d");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      // Stop camera
+      stream.getTracks().forEach(track => track.stop());
+      video.srcObject = null;
+      video.style.display = "none";
+
+      // Add wish text
+      context.font = "40px Arial";
+      context.fillStyle = "yellow";
+      context.textAlign = "center";
+      context.shadowColor = "black";
+      context.shadowBlur = 10;
+      context.fillText("🎉 Happy Teacher's Day 🎉", canvas.width / 2, canvas.height - 50 );
+
+      // Show photo
+      const dataURL = canvas.toDataURL("image/png");
+      photo.src = dataURL;
+
+      // Enable download
+      downloadPhoto.href = dataURL;
+      downloadPhoto.style.display = "inline-block";
+
+      // Sound
+      clapSound.play();
+
+      // Confetti
+      for (let i = 0; i < 40; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    });
+  </script>
+</body>
+</html>
